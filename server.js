@@ -48,6 +48,21 @@ app.post('/login', (req, res) => {
   res.json({ message: 'Login successful', username: user.username, email: user.email });
 });
 
+app.post('/password-reset', (req, res) => {
+  const { username, newPassword } = req.body;
+
+  const user = users.get(username);
+  if (!user || !newPassword) {
+    return res.status(400).json({ error: 'username and newPassword are required' });
+  }
+
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(newPassword, salt, 64).toString('hex');
+  user.passwordHash = `${salt}:${hash}`;
+
+  res.json({ message: 'Password updated', username });
+});
+
 app.get('/users', (req, res) => {
   const list = [...users.values()].map(({ username, email, createdAt }) => ({ username, email, createdAt }));
   res.json(list);
