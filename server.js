@@ -65,7 +65,9 @@ app.post('/avatar/import', async (req, res) => {
 });
 
 app.get('/exports/:name', (req, res) => {
-  res.send(fs.readFileSync(path.join(EXPORT_DIR, req.params.name)));
+  const file = path.resolve(EXPORT_DIR, path.basename(req.params.name));
+  if (!fs.existsSync(file)) return res.status(404).json({ error: 'Not found' });
+  res.sendFile(file);
 });
 
 app.post('/exports/archive', (req, res) => {
