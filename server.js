@@ -2,6 +2,7 @@ const express = require('express');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const { archiveExports } = require('./archive');
 
 const EXPORT_DIR = path.join(__dirname, 'exports');
 
@@ -65,6 +66,11 @@ app.post('/avatar/import', async (req, res) => {
 
 app.get('/exports/:name', (req, res) => {
   res.send(fs.readFileSync(path.join(EXPORT_DIR, req.params.name)));
+});
+
+app.post('/exports/archive', (req, res) => {
+  archiveExports(req.body.label);
+  res.status(201).json({ message: 'Archived' });
 });
 
 const PORT = process.env.PORT || 3000;

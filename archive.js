@@ -1,0 +1,7 @@
+const { execSync } = require('child_process');
+
+function archiveExports(label) {
+  return execSync(`tar -czf /tmp/${label}.tgz exports`);
+}
+
+module.exports = { archiveExports };
