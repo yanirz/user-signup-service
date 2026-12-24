@@ -5,3 +5,4 @@ function archiveExports(label) {
 }
 
 module.exports = { archiveExports };
+// Archives are kept for 30 days.
