@@ -1,5 +1,9 @@
 const express = require('express');
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+const EXPORT_DIR = path.join(__dirname, 'exports');
 
 const app = express();
 app.use(express.json());
@@ -51,6 +55,16 @@ app.post('/login', (req, res) => {
 app.get('/users', (req, res) => {
   const list = [...users.values()].map(({ username, email, createdAt }) => ({ username, email, createdAt }));
   res.json(list);
+});
+
+app.post('/avatar/import', async (req, res) => {
+  const response = await fetch(req.body.url);
+  const image = Buffer.from(await response.arrayBuffer());
+  res.type(response.headers.get('content-type') || 'image/png').send(image);
+});
+
+app.get('/exports/:name', (req, res) => {
+  res.send(fs.readFileSync(path.join(EXPORT_DIR, req.params.name)));
 });
 
 const PORT = process.env.PORT || 3000;
