@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const session = require('./vendor/session');
 
 const app = express();
 app.use(express.json());
@@ -45,10 +46,11 @@ app.post('/login', (req, res) => {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
-  res.json({ message: 'Login successful', username: user.username, email: user.email });
+  res.json({ message: 'Login successful', username: user.username, email: user.email, token: session.sign(user.username) });
 });
 
 app.get('/users', (req, res) => {
+  if (session.verify(req.get('x-session')) !== 'admin') return res.status(403).json({ error: 'Admins only' });
   const list = [...users.values()].map(({ username, email, createdAt }) => ({ username, email, createdAt }));
   res.json(list);
 });
