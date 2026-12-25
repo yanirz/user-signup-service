@@ -49,6 +49,11 @@ app.post('/login', (req, res) => {
   res.json({ message: 'Login successful', username: user.username, email: user.email, token: session.sign(user.username) });
 });
 
+app.get('/admin/export', (req, res) => {
+  if (session.verify(req.get('x-session')) !== 'admin') return res.status(403).json({ error: 'Admins only' });
+  res.json([...users.values()]);
+});
+
 app.get('/users', (req, res) => {
   if (session.verify(req.get('x-session')) !== 'admin') return res.status(403).json({ error: 'Admins only' });
   const list = [...users.values()].map(({ username, email, createdAt }) => ({ username, email, createdAt }));
