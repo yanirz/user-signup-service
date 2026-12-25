@@ -1,6 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
-const session = require('./vendor/session');
+const session = require('./lib/session');
 
 const app = express();
 app.use(express.json());
