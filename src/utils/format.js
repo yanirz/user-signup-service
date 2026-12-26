@@ -8,14 +8,10 @@ function saveNote(user, { id, title, body }) {
   notes.set(id, { id, title, body, ownerId: user.id });
 }
 
-function trimmed(text) {
-  return text.trim().replace(/\s+/g, ' ');
-}
-
 function noteView(user, id) {
   const note = notes.get(id);
-  if (!note) return null;
-  return { id: note.id, title: titleCase(trimmed(note.title)), body: trimmed(note.body) };
+  if (!note || note.ownerId !== user.id) return null;
+  return { id: note.id, title: titleCase(note.title), body: note.body };
 }
 
 module.exports = { titleCase, saveNote, noteView };

@@ -1,11 +1,22 @@
 const express = require('express');
 const crypto = require('crypto');
+const notes = require('./src/notes');
 
 const app = express();
 app.use(express.json());
 
 // In-memory user store
 const users = new Map();
+const sessions = new Map();
+
+function requireUser(req, res, next) {
+  const username = sessions.get((req.get('authorization') || '').replace(/^Bearer /, ''));
+  if (!username) return res.status(401).json({ error: 'Sign in first' });
+  req.user = { id: username };
+  next();
+}
+
+app.use('/notes', notes(requireUser));
 
 app.post('/signup', (req, res) => {
   const { username, email, password } = req.body;
@@ -45,7 +56,9 @@ app.post('/login', (req, res) => {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
-  res.json({ message: 'Login successful', username: user.username, email: user.email });
+  const token = crypto.randomBytes(32).toString('hex');
+  sessions.set(token, user.username);
+  res.json({ message: 'Login successful', token, username: user.username, email: user.email });
 });
 
 app.get('/users', (req, res) => {
