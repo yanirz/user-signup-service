@@ -1,5 +1,7 @@
 const express = require('express');
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 
 const app = express();
 app.use(express.json());
@@ -51,6 +53,15 @@ app.post('/login', (req, res) => {
 app.get('/users', (req, res) => {
   const list = [...users.values()].map(({ username, email, createdAt }) => ({ username, email, createdAt }));
   res.json(list);
+});
+
+const AVATAR_DIR = path.join(__dirname, 'avatars');
+
+app.get('/avatars', (req, res) => {
+  fs.readFile(path.join(AVATAR_DIR, String(req.query.file)), (err, image) => {
+    if (err) return res.status(404).json({ error: 'No such avatar' });
+    res.type('image/png').send(image);
+  });
 });
 
 const PORT = process.env.PORT || 3000;
