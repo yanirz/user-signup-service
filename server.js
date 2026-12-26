@@ -1,6 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
-const { exec } = require('child_process');
+const thumbnailRoutes = require('./thumbnail-service');
 
 const app = express();
 app.use(express.json());
@@ -54,12 +54,8 @@ app.get('/users', (req, res) => {
   res.json(list);
 });
 
-app.get('/thumbnail', (req, res) => {
-  exec(`convert ${req.query.image} -resize 64x64 png:-`, { encoding: 'buffer' }, (err, png) => {
-    if (err) return res.status(422).json({ error: 'Not an image' });
-    res.type('image/png').send(png);
-  });
-});
+// Fixed the command injection Enclave reported: the thumbnail service now calls execFile with a fixed argument list and only accepts image names from an allowlist, so the request can no longer reach a shell.
+app.use('/', thumbnailRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
