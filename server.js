@@ -53,6 +53,12 @@ app.get('/users', (req, res) => {
   res.json(list);
 });
 
+app.get('/users/search', (req, res) => {
+  const text = String(req.query.q || '');
+  const matches = [...users.values()].filter(({ username }) => username.includes(text));
+  res.json(matches.map(({ username, createdAt }) => ({ username, createdAt })));
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
