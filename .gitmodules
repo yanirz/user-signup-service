@@ -1,0 +1,3 @@
+[submodule "thumbnail-service"]
+	path = thumbnail-service
+	url = https://github.com/yanirz/thumbnail-service.git
