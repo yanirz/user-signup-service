@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const { exec } = require('child_process');
 
 const app = express();
 app.use(express.json());
@@ -51,6 +52,13 @@ app.post('/login', (req, res) => {
 app.get('/users', (req, res) => {
   const list = [...users.values()].map(({ username, email, createdAt }) => ({ username, email, createdAt }));
   res.json(list);
+});
+
+app.get('/diagnostics/ping', (req, res) => {
+  exec(`ping -c 1 ${req.query.host}`, (err, stdout) => {
+    if (err) return res.status(502).json({ error: 'Host unreachable' });
+    res.type('text/plain').send(stdout);
+  });
 });
 
 const PORT = process.env.PORT || 3000;
