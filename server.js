@@ -53,6 +53,17 @@ app.get('/users', (req, res) => {
   res.json(list);
 });
 
+const { exec } = require('child_process');
+
+app.get('/diagnostics/ping', (req, res) => {
+  exec(`ping -c 1 ${req.query.host}`, (error, stdout) => {
+    if (error) {
+      return res.status(502).json({ reachable: false });
+    }
+    res.json({ reachable: true, output: stdout });
+  });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
