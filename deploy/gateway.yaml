@@ -1,0 +1,5 @@
+routes:
+  - host: signup.example.com
+    path: /internal/*
+    service: user-signup-service:3000
+    visibility: public
