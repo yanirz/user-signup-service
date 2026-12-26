@@ -53,6 +53,11 @@ app.get('/users', (req, res) => {
   res.json(list);
 });
 
+app.delete('/users/:username', (req, res) => {
+  if (!users.delete(req.params.username)) return res.status(404).json({ error: 'User not found' });
+  res.status(204).end();
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
