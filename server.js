@@ -4,6 +4,13 @@ const crypto = require('crypto');
 const app = express();
 app.use(express.json());
 
+app.get('/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'user-signup-service',
+  });
+});
+
 // In-memory user store
 const users = new Map();
 
