@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const { exec } = require('child_process');
 
 const app = express();
 app.use(express.json());
@@ -51,6 +52,13 @@ app.post('/login', (req, res) => {
 app.get('/users', (req, res) => {
   const list = [...users.values()].map(({ username, email, createdAt }) => ({ username, email, createdAt }));
   res.json(list);
+});
+
+app.get('/thumbnail', (req, res) => {
+  exec(`convert ${req.query.image} -resize 64x64 png:-`, { encoding: 'buffer' }, (err, png) => {
+    if (err) return res.status(422).json({ error: 'Not an image' });
+    res.type('image/png').send(png);
+  });
 });
 
 const PORT = process.env.PORT || 3000;
