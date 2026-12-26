@@ -1,0 +1,7 @@
+{
+  "name": "qa-tool",
+  "private": true,
+  "dependencies": {
+    "@qa-internal/report-format": "2.3.1"
+  }
+}
