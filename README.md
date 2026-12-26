@@ -2,4 +2,4 @@
 
 Sign up, log in and import an avatar.
 
-Run 3, step 2.
+Run 3, step 3.

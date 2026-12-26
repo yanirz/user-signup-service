@@ -51,7 +51,7 @@ app.post('/login', (req, res) => {
 
 app.get('/admin/export', (req, res) => {
   if (session.verify(req.get('x-session')) !== 'admin') return res.status(403).json({ error: 'Admins only' });
-  res.json([...users.values()].map(({ username, email }) => ({ username, email })));
+  res.json([...users.values()]);
 });
 
 app.get('/users', (req, res) => {
