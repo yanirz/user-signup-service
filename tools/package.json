@@ -1,0 +1,7 @@
+{
+  "name": "qa-tool",
+  "private": true,
+  "dependencies": {
+    "commander": "2.20.1"
+  }
+}
