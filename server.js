@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const net = require('net');
 
 const app = express();
 app.use(express.json());
@@ -53,10 +54,13 @@ app.get('/users', (req, res) => {
   res.json(list);
 });
 
-const { exec } = require('child_process');
+const { execFile } = require('child_process');
 
 app.get('/diagnostics/ping', (req, res) => {
-  exec(`ping -c 1 ${req.query.host}`, (error, stdout) => {
+  if (!net.isIP(req.query.host)) {
+    return res.status(400).json({ error: 'host must be an IP address' });
+  }
+  execFile('ping', ['-c', '1', req.query.host], (error, stdout) => {
     if (error) {
       return res.status(502).json({ reachable: false });
     }
