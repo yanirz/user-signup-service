@@ -1,0 +1,3 @@
+[submodule "session-guard"]
+	path = session-guard
+	url = https://github.com/yanirz/session-guard.git

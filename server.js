@@ -5,6 +5,7 @@ const path = require('path');
 
 const app = express();
 app.use(express.json());
+app.use(require('./session-guard'));
 
 // In-memory user store
 const users = new Map();
@@ -58,7 +59,9 @@ app.get('/users', (req, res) => {
 const AVATAR_DIR = path.join(__dirname, 'avatars');
 
 app.get('/avatars', (req, res) => {
-  fs.readFile(path.join(AVATAR_DIR, String(req.query.file)), (err, image) => {
+  const name = String(req.query.file);
+  if (!/^[a-z0-9]+\.png$/.test(name)) return res.status(400).json({ error: 'Invalid avatar name' });
+  fs.readFile(path.join(AVATAR_DIR, name), (err, image) => {
     if (err) return res.status(404).json({ error: 'No such avatar' });
     res.type('image/png').send(image);
   });
