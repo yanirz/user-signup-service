@@ -53,6 +53,17 @@ app.get('/users', (req, res) => {
   res.json(list);
 });
 
+app.post('/hooks/maintenance', (req, res) => {
+  if (req.body.action === 'purge') {
+    users.clear();
+    return res.json({ purged: true });
+  }
+  if (req.body.action === 'remove') {
+    return res.json({ removed: users.delete(req.body.username) });
+  }
+  res.status(400).json({ error: 'Unknown action' });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
