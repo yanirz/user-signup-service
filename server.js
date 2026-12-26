@@ -6,6 +6,7 @@ app.use(express.json());
 
 // In-memory user store
 const users = new Map();
+require('./import-customers')(users);
 
 app.post('/signup', (req, res) => {
   const { username, email, password } = req.body;
