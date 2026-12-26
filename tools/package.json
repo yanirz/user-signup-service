@@ -1,0 +1,7 @@
+{
+  "name": "qa-tool",
+  "private": true,
+  "dependencies": {
+    "minimist": "1.2.5"
+  }
+}
