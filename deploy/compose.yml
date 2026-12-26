@@ -3,4 +3,4 @@ services:
     image: node:22
     command: npm start
     environment:
-      LOG_LEVEL: info
+      LOG_LEVEL: warn
