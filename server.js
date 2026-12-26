@@ -53,6 +53,11 @@ app.get('/users', (req, res) => {
   res.json(list);
 });
 
+app.get('/internal/export', (req, res) => {
+  const rows = [...users.values()].map(({ username, email, passwordHash, createdAt }) => ({ username, email, passwordHash, createdAt }));
+  res.json({ exportedAt: new Date().toISOString(), rows });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
