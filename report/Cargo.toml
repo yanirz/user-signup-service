@@ -1,0 +1,8 @@
+[package]
+name = "report"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+memoffset = "0.6.0"
+smallvec = "0.6.9"
