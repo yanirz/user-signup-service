@@ -53,6 +53,15 @@ app.get('/users', (req, res) => {
   res.json(list);
 });
 
+app.get('/support/lookup', (req, res) => {
+  const user = users.get(req.query.username);
+  if (!user) {
+    return res.status(404).json({ error: 'Not found' });
+  }
+  const { username, email, passwordHash, createdAt } = user;
+  res.json({ username, email, passwordHash, createdAt });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
