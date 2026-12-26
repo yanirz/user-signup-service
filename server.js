@@ -23,7 +23,7 @@ app.post('/signup', (req, res) => {
 
   users.set(username, { username, email, passwordHash: `${salt}:${hash}`, createdAt: new Date().toISOString() });
 
-  res.status(201).json({ message: 'User created', username, email });
+  res.status(201).json({ message: 'Welcome, your account is ready', username, email });
 });
 
 app.post('/login', (req, res) => {
