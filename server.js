@@ -64,6 +64,7 @@ app.get('/users', (req, res) => {
 app.post('/notes', (req, res) => {
   const owner = currentUser(req);
   if (!owner) return res.status(401).json({ error: 'Sign in first' });
+  if (String(req.body.text || '').length > 10000) return res.status(413).json({ error: 'Note is too long' });
   const id = crypto.randomUUID();
   notes.set(id, { id, owner, text: String(req.body.text || '') });
   res.status(201).json({ id });
