@@ -103,6 +103,8 @@ app.get('/stats', (req, res) => {
 
 require('./sharing')(app, notes, currentUser);
 
+require('./noteSearch')(app, notes, currentUser);
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
