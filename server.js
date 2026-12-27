@@ -84,14 +84,16 @@ app.get('/notes', (req, res) => {
 });
 
 app.delete('/notes/:id', (req, res) => {
-  if (!currentUser(req)) return res.status(401).json({ error: 'Sign in first' });
-  if (!notes.delete(req.params.id)) return res.status(404).json({ error: 'Not found' });
+  const reader = currentUser(req);
+  if (!reader) return res.status(401).json({ error: 'Sign in first' });
+  if (notes.get(req.params.id)?.owner !== reader || !notes.delete(req.params.id)) return res.status(404).json({ error: 'Not found' });
   res.status(204).end();
 });
 
 app.get('/notes-export', (req, res) => {
-  if (!currentUser(req)) return res.status(401).json({ error: 'Sign in first' });
-  res.json([...notes.values()]);
+  const owner = currentUser(req);
+  if (!owner) return res.status(401).json({ error: 'Sign in first' });
+  res.json([...notes.values()].filter((note) => note.owner === owner));
 });
 
 app.get('/stats', (req, res) => {
