@@ -70,15 +70,16 @@ app.post('/notes', (req, res) => {
 });
 
 app.get('/notes/:id', (req, res) => {
-  if (!currentUser(req)) return res.status(401).json({ error: 'Sign in first' });
+  const reader = currentUser(req);
+  if (!reader) return res.status(401).json({ error: 'Sign in first' });
   const note = notes.get(req.params.id);
-  if (!note) return res.status(404).json({ error: 'Not found' });
+  if (!note || note.owner !== reader) return res.status(404).json({ error: 'Not found' });
   res.json(note);
 });
 
 app.get('/notes', (req, res) => {
-  if (!currentUser(req)) return res.status(401).json({ error: 'Sign in first' });
-  const owner = req.query.owner;
+  const owner = currentUser(req);
+  if (!owner) return res.status(401).json({ error: 'Sign in first' });
   res.json([...notes.values()].filter((note) => note.owner === owner));
 });
 
