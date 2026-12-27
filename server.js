@@ -101,6 +101,8 @@ app.get('/stats', (req, res) => {
   res.json({ users: users.size, notes: notes.size });
 });
 
+require('./sharing')(app, notes, currentUser);
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
