@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const _ = require('lodash');
 
 const app = express();
 app.use(express.json());
@@ -51,6 +52,14 @@ app.post('/login', (req, res) => {
 app.get('/users', (req, res) => {
   const list = [...users.values()].map(({ username, email, createdAt }) => ({ username, email, createdAt }));
   res.json(list);
+});
+
+const preferences = new Map();
+
+app.post('/preferences', (req, res) => {
+  const { id, paths, values } = req.body;
+  preferences.set(id, _.zipObjectDeep(paths, values));
+  res.status(204).end();
 });
 
 const PORT = process.env.PORT || 3000;
