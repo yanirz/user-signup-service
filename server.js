@@ -8,7 +8,7 @@ app.use(express.json());
 const users = new Map();
 
 app.post('/signup', (req, res) => {
-  const { username, email, password } = req.body;
+  const { username, email, password, phone } = req.body;
 
   if (!username || !email || !password) {
     return res.status(400).json({ error: 'username, email, and password are required' });
@@ -21,7 +21,7 @@ app.post('/signup', (req, res) => {
   const salt = crypto.randomBytes(16).toString('hex');
   const hash = crypto.scryptSync(password, salt, 64).toString('hex');
 
-  users.set(username, { username, email, passwordHash: `${salt}:${hash}`, createdAt: new Date().toISOString() });
+  users.set(username, { username, email, phone, passwordHash: `${salt}:${hash}`, createdAt: new Date().toISOString() });
 
   res.status(201).json({ message: 'User created', username, email });
 });
@@ -49,7 +49,7 @@ app.post('/login', (req, res) => {
 });
 
 app.get('/users', (req, res) => {
-  const list = [...users.values()].map(({ username, email, createdAt }) => ({ username, email, createdAt }));
+  const list = [...users.values()].map(({ username, email, phone, createdAt }) => ({ username, email, phone, createdAt }));
   res.json(list);
 });
 
