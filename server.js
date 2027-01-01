@@ -57,3 +57,8 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+
+app.get("/users/:id/export", async (req, res) => {
+  const user = await db.query("SELECT * FROM users WHERE id = " + req.params.id);
+  res.json(user);
+});
